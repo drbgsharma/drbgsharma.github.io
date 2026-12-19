@@ -20,6 +20,6 @@
 | [`notes/bsc-sem6`](notes/bsc-sem6) | B.Sc. Semester 6 — Solid State Physics and Devices |
 | [`notes/msc-sem4`](notes/msc-sem4) | M.Sc. Semester 4 — Superconductivity |
 
-हर semester के अंदर `unit1` से `unit4` तक फ़ोल्डर हैं। नोट्स का नाम "विषय (नोट्स)" है, और प्रश्न बैंक का नाम "विषय - प्रश्न बैंक (कोड)" है।
+हर semester के अंदर `unit1` से `unit4` तक फ़ोल्डर हैं। नोट्स का नाम "विषय (नोट्स)" है। जिस PDF में नोट्स और प्रश्न बैंक साथ हैं, उसका नाम "विषय (नोट्स व प्रश्न बैंक)" है। अलग प्रश्न बैंक का नाम "विषय - प्रश्न बैंक (कोड)" है।
 
 नई PDF जोड़ने के बाद `python tools/make_notes.py` चलाने से `notes.html` की सूची अपने आप बन जाती है।

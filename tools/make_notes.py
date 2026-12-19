@@ -1,5 +1,5 @@
 """notes/ फ़ोल्डर की PDF देखकर notes.html बनाता है।  चलाना: python tools/make_notes.py
-फ़ाइल का नाम:  "04 विषय (नोट्स).pdf"  या  "04 विषय - प्रश्न बैंक (कोड).pdf"
+फ़ाइल का नाम:  "04 विषय (नोट्स).pdf"  या  "04 विषय (नोट्स व प्रश्न बैंक).pdf"  या  "04 विषय - प्रश्न बैंक (कोड).pdf"
 """
 import re, html, collections
 from pathlib import Path
@@ -24,17 +24,13 @@ NOTE, BANK, BOTH = "नोट्स", "प्रश्न बैंक", "नो
 
 def parse(stem):
     """फ़ाइल के नाम से (विषय, प्रकार)"""
-    m = re.match(r"^(.*) \(नोट्स\)$", stem)
+    m = re.match(r"^(.*) \((नोट्स|नोट्स व प्रश्न बैंक)\)$", stem)
     if m:
-        return m.group(1), NOTE
-    m = re.match(r"^(.*) \(इकाई \d+ - 3 भाग\)$", stem)
-    if m:
-        return m.group(1), NOTE
-    m = re.match(r"^(.*) - ([^-]+?) \(([^()]*)\)$", stem)
+        return m.group(1), m.group(2)
+    m = re.match(r"^(.*) - प्रश्न बैंक \([^()]*\)$", stem)
     if not m:
         raise SystemExit("नाम समझ नहीं आया: " + stem)
-    kind = {"पूरे हल": NOTE, "प्रश्न बैंक": BANK, "पूरे हल व प्रश्न बैंक": BOTH}[m.group(2)]
-    return m.group(1), kind
+    return m.group(1), BANK
 
 
 def link(rel, text):
