@@ -6,6 +6,7 @@
 
 | पन्ना | इसमें क्या है |
 |---|---|
+| [मुख्य पेज](https://drbgsharma.github.io/) | हर पाठ का वीडियो, Short, नोट्स और प्रश्न बैंक एक ही पंक्ति में, semester और Unit के क्रम में; खोज भी |
 | [Notes (PDF)](https://drbgsharma.github.io/notes.html) | नोट्स और प्रश्न बैंक, semester और Unit के क्रम में |
 | [Study Material](https://drbgsharma.github.io/study-material.html) | वीडियो, playlists और नोट्स |
 | [Shorts](https://drbgsharma.github.io/shorts.html) | छोटे वीडियो, Unit के क्रम में |
@@ -23,3 +24,5 @@
 हर semester के अंदर `unit1` से `unit4` तक फ़ोल्डर हैं। नोट्स का नाम "विषय (नोट्स)" है। जिस PDF में नोट्स और प्रश्न बैंक साथ हैं, उसका नाम "विषय (नोट्स व प्रश्न बैंक)" है। अलग प्रश्न बैंक का नाम "विषय - प्रश्न बैंक (कोड)" है।
 
 नई PDF जोड़ने के बाद `python tools/make_notes.py` चलाने से `notes.html` की सूची अपने आप बन जाती है।
+
+इसके बाद `python tools/make_index.py` चलाने से मुख्य पेज की सूची भी बन जाती है। वह वीडियो `study-material.html` से और Shorts `shorts.html` से लेता है।
