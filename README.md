@@ -26,3 +26,5 @@
 नई PDF जोड़ने के बाद `python tools/make_notes.py` चलाने से `notes.html` की सूची अपने आप बन जाती है।
 
 इसके बाद `python tools/make_index.py` चलाने से मुख्य पेज की सूची भी बन जाती है। वह वीडियो `study-material.html` से और Shorts `shorts.html` से लेता है।
+
+नई PDF जोड़कर commit करने के बाद `python tools/make_sitemap.py` चलाएँ। यह Google के लिए `sitemap.xml` (सभी पन्नों और PDF की सूची) बनाता है।
