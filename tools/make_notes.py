@@ -53,7 +53,9 @@ for sem, h2, units in SEM:
         body.append('      <table class="notes"><thead><tr><th>विषय</th><th>नोट्स</th><th>प्रश्न बैंक</th></tr></thead><tbody>')
         for topic in sorted(rows, key=lambda t: (not t[0].isdigit(), t)):
             r = rows[topic]
-            if BOTH in r:
+            if BOTH in r and BANK in r:      # नया अलग प्रश्न बैंक बन गया है; नोट्स वाली पुरानी फ़ाइल वही है
+                cells = f'<td>{link(r[BOTH], NOTE)}</td><td>{link(r[BANK], BANK)}</td>'
+            elif BOTH in r:
                 cells = f'<td colspan="2">{link(r[BOTH], BOTH)}</td>'
             else:
                 cells = "".join(f'<td>{link(r[k], k) if k in r else "—"}</td>' for k in (NOTE, BANK))
