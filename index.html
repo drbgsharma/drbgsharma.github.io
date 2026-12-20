@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dr. B. G. Sharma | Professor and Head of Department, Physics</title>
   <meta name="description" content="Academic homepage of Dr. B. G. Sharma, Professor and Head of Department, Department of Physics, Government Nagarjuna Post Graduate College of Science, Raipur.">
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./style.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,23 +48,24 @@
     <header class="hero">
       <img src="./photo.jpg" alt="Dr. B. G. Sharma" class="portrait">
       <div class="hero-body">
+        <div class="id">
         <h1>Dr. B. G. Sharma</h1>
         <p class="role">Professor and Head of Department (2024 to present)</p>
+        </div>
+        <div class="hero-more">
         <p class="affiliation">
           Department of Physics, Government Nagarjuna Post Graduate College of Science, Raipur (Chhattisgarh)<br>
           Affiliated to Pt. Ravishankar Shukla University, Raipur
         </p>
-        <div class="tag-row">
-          <span class="tag">Condensed Matter Physics</span>
-          <span class="tag">Nonlinear Dynamics</span>
-          <span class="tag">Econophysics</span>
-        </div>
-        <div class="hero-actions">
-          <a href="#study" class="btn">Study Material</a>
+        <p class="pick" id="pick-label" lang="hi">अपना semester चुनिए: नोट्स, वीडियो, Shorts और प्रश्न बैंक</p>
+        <div class="hero-actions sem-pick" role="group" aria-labelledby="pick-label">
+          <a href="#bsc-sem1" class="btn">B.Sc. Semester 1</a>
+          <a href="#bsc-sem2" class="btn">B.Sc. Semester 2</a>
+          <a href="#bsc-sem4" class="btn">B.Sc. Semester 4</a>
+          <a href="#bsc-sem6" class="btn">B.Sc. Semester 6</a>
+          <a href="#msc-sem4" class="btn">M.Sc. Semester 4</a>
           <a href="https://www.youtube.com/@PhysicsWithProfBGSharma" class="btn btn-outline" target="_blank" rel="noopener">YouTube Channel</a>
-          <a href="mailto:bgsharmahod@gnscr.ac.in" class="btn btn-outline">Email</a>
-          <a href="https://gnscr.ac.in/physics/faculty/dr-b-g-sharma.html" class="btn btn-outline" target="_blank" rel="noopener">Official College Profile</a>
-          <a href="https://gnscr.ac.in/physics/index.html" class="btn btn-outline" target="_blank" rel="noopener">Department of Physics</a>
+        </div>
         </div>
       </div>
     </header>
@@ -386,6 +387,7 @@
           <p><strong>Email:</strong> <a href="mailto:bgsharmahod@gnscr.ac.in">bgsharmahod@gnscr.ac.in</a></p>
           <p><strong>Phone:</strong> +91-9826337758</p>
           <p><strong>Institutional Profile:</strong> <a href="https://gnscr.ac.in/physics/faculty/dr-b-g-sharma.html" target="_blank" rel="noopener">gnscr.ac.in/physics/faculty/dr-b-g-sharma.html</a></p>
+          <p><strong>Department:</strong> <a href="https://gnscr.ac.in/physics/index.html" target="_blank" rel="noopener">Department of Physics, GNSCR Raipur</a></p>
         </div>
       </div>
     </section>
@@ -429,7 +431,7 @@
         var m = location.hash.match(/^#((?:bsc|msc)-sem\d)(-u\d)?$/);
         if (!m || !document.getElementById(m[1])) { return; }
         q.value = ""; search(); pick(m[1]);
-        document.getElementById(m[2] && document.getElementById(m[1] + m[2]) ? m[1] + m[2] : "study").scrollIntoView({ behavior: "instant" });
+        (m[2] && document.getElementById(m[1] + m[2]) || study.querySelector(".study-tools")).scrollIntoView({ behavior: "instant" });
       }
       tabs.forEach(function (t, i) {
         t.addEventListener("click", function () { q.value = ""; search(); pick(t.dataset.sem); });
@@ -440,6 +442,9 @@
       });
       q.addEventListener("input", search);
       window.addEventListener("hashchange", fromHash);
+      [].forEach.call(document.querySelectorAll(".sem-pick a[href^='#']"), function (a) {
+        a.addEventListener("click", function () { if (location.hash === a.getAttribute("href")) { setTimeout(fromHash, 0); } });
+      });
       pick(current); fromHash();
     })();
   </script>

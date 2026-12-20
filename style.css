@@ -247,6 +247,14 @@ footer {
 }
 
 /* ---- Study Material on the home page (index.html) ---- */
+.home-page .hero { padding: 20px 24px; gap: 22px; }
+.home-page .portrait { width: 112px; height: 129px; }
+.home-page .hero h1 { font-size: 1.7rem; margin-bottom: 2px; }
+.home-page .affiliation { margin-bottom: 10px; font-size: 0.92rem; line-height: 1.5; }
+.home-page .wrap.home { padding-top: 24px; }
+.pick { margin: 0 0 8px; font-weight: 600; }
+.sem-pick { gap: 8px; }
+.sem-pick .btn { padding: 8px 10px; }
 .wrap.home, .home-page .nav-inner, .home-page footer { max-width: 1080px; }
 html { scroll-padding-top: 64px; }
 .study { --video: #a3201b; --short: #7a3d00; --note: #0b5c3b; --bank: #072090; }
@@ -299,8 +307,16 @@ section.card h3.sem-title { margin: 24px 0 0; font-size: 1.15rem; }
   #q { max-width: none; flex-basis: 100%; }
   .home-page .nav { position: static; }
   html:has(.home-page) { scroll-padding-top: 10px; }
-  .home-page .portrait { width: 116px; height: 134px; }
-  .home-page .hero { gap: 16px; }
+  .home-page .hero { padding: 16px; gap: 14px; display: grid; grid-template-columns: 76px minmax(0, 1fr); }
+  .home-page .portrait { width: 76px; height: 88px; }
+  .home-page .hero-body { display: contents; }
+  .home-page .hero-body .id { min-width: 0; align-self: center; }
+  .home-page .hero h1 { font-size: 1.4rem; }
+  .home-page .role { font-size: 0.95rem; }
+  .home-page .hero-more { grid-column: 1 / -1; }
+  .sem-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sem-pick .btn { text-align: center; padding: 9px 6px; }
+  .home-page .wrap.home { padding-top: 16px; }
 }
 
 @media print {
