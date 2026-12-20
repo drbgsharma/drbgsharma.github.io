@@ -27,4 +27,4 @@
 
 इसके बाद `python tools/make_index.py` चलाने से मुख्य पेज की सूची भी बन जाती है। वह वीडियो `study-material.html` से और Shorts `shorts.html` से लेता है।
 
-नई PDF जोड़कर commit करने के बाद `python tools/make_sitemap.py` चलाएँ। यह Google के लिए `sitemap.xml` (सभी पन्नों और PDF की सूची) बनाता है।
+**एक ही command:** `python tools/update_site.py` चलाएँ। यह `notes.html`, मुख्य पेज और sitemap, तीनों को क्रम से बनाता है। Sitemap में हर semester की अलग सूची `sitemaps/` में है, और `sitemap.xml` उन सबको जोड़ता है।
