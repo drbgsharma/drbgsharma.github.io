@@ -28,3 +28,5 @@
 इसके बाद `python tools/make_index.py` चलाने से मुख्य पेज की सूची भी बन जाती है। वह वीडियो `study-material.html` से और Shorts `shorts.html` से लेता है।
 
 **एक ही command:** `python tools/update_site.py` चलाएँ। यह `notes.html`, मुख्य पेज और sitemap, तीनों को क्रम से बनाता है। Sitemap में हर semester की अलग सूची `sitemaps/` में है, और `sitemap.xml` उन सबको जोड़ता है।
+
+`google214492023bd4c563.html` Google Search Console की पुष्टि वाली file है। इसे न हटाएँ।

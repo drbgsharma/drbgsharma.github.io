@@ -41,7 +41,7 @@ def write(path, tag, item, rows):
 
 def main():
     dates, today = last_dates(), datetime.date.today().isoformat()
-    groups = {"pages": ["index.html"] + sorted(p.name for p in ROOT.glob("*.html") if p.name != "index.html")}
+    groups = {"pages": ["index.html"] + sorted(p.name for p in ROOT.glob("*.html") if p.name != "index.html" and not p.name.startswith("google"))}
     for sem in sorted(p for p in (ROOT / "notes").iterdir() if p.is_dir()):
         groups[sem.name] = sorted(p.relative_to(ROOT).as_posix() for p in sem.rglob("*.pdf"))
     out = ROOT / "sitemaps"
