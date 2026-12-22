@@ -145,10 +145,17 @@ for sem, _, _, _ in SEM:
             r["note"].append((rel, "नोट्स" if not r["note"] else "नोट्स 2")); stats["note"] += 1
 
 vid = (ROOT / "study-material.html").read_text(encoding="utf-8")
-playlist = {("bsc-sem2", int(u)): p for u, p in re.findall(r"<h3>Unit (\d):.*?playlist\?list=([\w-]+)", vid)}
-for code, en, vid_id in re.findall(r"<td>L-(\d\d[A-Z]?)( \(English\))?</td><td><a href=\"https://youtu\.be/([\w-]+)\"", vid):
-    rows["bsc-sem2", unit_of["bsc-sem2", code]][code]["video"].append((f"https://youtu.be/{vid_id}", "English" if en else "वीडियो"))
-    stats["video"] += 1
+playlist, vsem = {}, None
+for m in re.finditer(r"<h2>B\.Sc\. Semester (\d)|<h3>Unit (\d):([^\n]*?playlist\?list=([\w-]+))?|<td>L-(\d\d[A-Z]?)( \(English\))?</td><td><a href=\"https://youtu\.be/([\w-]+)\"", vid):
+    if m.group(1):
+        vsem = "bsc-sem" + m.group(1)
+    elif m.group(2):
+        if m.group(4):
+            playlist[vsem, int(m.group(2))] = m.group(4)
+    elif vsem:
+        code = m.group(5)
+        rows[vsem, unit_of[vsem, code]][code]["video"].append((f"https://youtu.be/{m.group(7)}", "English" if m.group(6) else "वीडियो"))
+        stats["video"] += 1
 
 s = (ROOT / "shorts.html").read_text(encoding="utf-8")
 sem = u = None
