@@ -86,7 +86,7 @@ SHORT_AT = {
  "wjrwg4C2WEU": ["bsc-sem4/~08D"], "ZFrWUzKFRmI": ["bsc-sem4/~08D"], "rb7htL6_-78": ["bsc-sem4/~13A"], "85zuGXFZQlE": ["bsc-sem4/~13A"],
  "v_XB73ygVwI": ["bsc-sem4/~16"], "ntCcsL3DWNI": ["bsc-sem4/~16"], "x5Nzwhksolg": ["bsc-sem4/~17A"], "fGOUWgHA4j8": ["bsc-sem4/~17A"], "tb6BmsvXdiI": ["bsc-sem4/~17A"],
  "inXHaDUvdVo": ["bsc-sem4/~17A"], "B9fqX53MLyA": ["bsc-sem4/~17A"], "X6P77kwoHoM": ["bsc-sem4/~18"],
- "FrpboAYdP-U": ["bsc-sem6/02"], "ScAVsX3nYKo": ["bsc-sem6/02"], "rUgXtrGr8pA": ["bsc-sem6/02"], "woZHXN9vGt8": ["bsc-sem6/03"], "biGhW4dI8fs": ["bsc-sem6/04"],
+ "FrpboAYdP-U": ["bsc-sem6/02"], "ScAVsX3nYKo": ["bsc-sem6/02"], "rUgXtrGr8pA": ["bsc-sem6/02"], "woZHXN9vGt8": ["bsc-sem6/03"], "LqRvCZsgmlQ": ["bsc-sem6/03"], "biGhW4dI8fs": ["bsc-sem6/04"],
  "pybYENopvsM": ["bsc-sem6/05"], "KchRgPKmXXY": ["bsc-sem6/05"], "9j0nTQapzF8": ["bsc-sem6/04"], "MWgvYmK1r5I": ["bsc-sem6/04"], "hjYpOy8qlNs": ["bsc-sem6/06"],
  "F4C9I2slrqQ": ["bsc-sem6/07"], "SGCQRW4LWT0": ["bsc-sem6/~10"], "Pe01xePu3SY": ["bsc-sem6/11"],
  "GS3rrHFHddg": ["bsc-sem6/~11"], "eGYFdKM58V4": ["bsc-sem6/~11"], "TLraTGJCjJM": ["bsc-sem6/~11"], "AdwICzX9NXg": ["bsc-sem6/16"], "bWZOdaGOD0I": ["bsc-sem6/12"],
