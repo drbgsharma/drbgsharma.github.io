@@ -95,8 +95,8 @@ SHORT_AT = {
  "GhZEHwXCCKU": ["bsc-sem6/27"], "elztwyfGBWc": ["bsc-sem6/27"], "Gz_bzv3_FlQ": ["bsc-sem6/28"],
  # जो Shorts अभी YouTube पर नहीं हैं: videos/ के अंदर file का पता -> पाठ
  "bsc-sem6/unit1/01 भारत सेमीकंडक्टर मिशन - Short.mp4": ["bsc-sem6/01"],
- "bsc-sem6/unit1/06 लाउए के समीकरण - Short.mp4": ["bsc-sem6/06"],
- "bsc-sem6/unit1/07 ब्रैग का नियम - व्युत्पत्ति और हल किया प्रश्न - Short.mp4": ["bsc-sem6/07"],
+ "cUWf3AfFX-o": ["bsc-sem6/06"],
+ "R8ky7n4hyAg": ["bsc-sem6/07"],
  "bsc-sem6/unit1/08 ठोसों में आबंधन और संसंजक ऊर्जा - Short.mp4": ["bsc-sem6/08", "bsc-sem6/09"],
  "bsc-sem6/unit1/10 एकविमीय एकपरमाण्विक जालक के कंपन - Short.mp4": ["bsc-sem6/10"],
  "bsc-sem6/unit2/21 टनल डायोड - Short.mp4": ["bsc-sem6/21"],
