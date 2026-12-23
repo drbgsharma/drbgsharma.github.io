@@ -95,6 +95,10 @@ SHORT_AT = {
  "GhZEHwXCCKU": ["bsc-sem6/27"], "elztwyfGBWc": ["bsc-sem6/27"], "Gz_bzv3_FlQ": ["bsc-sem6/28"],
  # जो Shorts अभी YouTube पर नहीं हैं: videos/ के अंदर file का पता -> पाठ
  "3XE7QeySq50": ["bsc-sem6/01"],
+ "e4DGtW6wypw": ["bsc-sem6/11"],
+ "CjUSPhWJET4": ["bsc-sem6/10"],
+ "DWQIBhXwYak": ["bsc-sem6/08", "bsc-sem6/09"],
+ "wmH7gW_w1D4": ["bsc-sem6/02"],
  "cUWf3AfFX-o": ["bsc-sem6/06"],
  "R8ky7n4hyAg": ["bsc-sem6/07"],
  "bsc-sem6/unit1/08 ठोसों में आबंधन और संसंजक ऊर्जा - Short.mp4": ["bsc-sem6/08", "bsc-sem6/09"],
