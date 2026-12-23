@@ -101,8 +101,6 @@ SHORT_AT = {
  "wmH7gW_w1D4": ["bsc-sem6/02"],
  "cUWf3AfFX-o": ["bsc-sem6/06"],
  "R8ky7n4hyAg": ["bsc-sem6/07"],
- "bsc-sem6/unit1/08 ठोसों में आबंधन और संसंजक ऊर्जा - Short.mp4": ["bsc-sem6/08", "bsc-sem6/09"],
- "bsc-sem6/unit1/10 एकविमीय एकपरमाण्विक जालक के कंपन - Short.mp4": ["bsc-sem6/10"],
  "bsc-sem6/unit2/21 टनल डायोड - Short.mp4": ["bsc-sem6/21"],
  "bsc-sem6/unit3/22 प्रकाश उत्सर्जक डायोड - Short.mp4": ["bsc-sem6/22"],
  "bsc-sem6/unit3/23 फोटोडायोड - Short.mp4": ["bsc-sem6/23"],
