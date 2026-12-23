@@ -4,7 +4,7 @@
 """
 import html, re
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 SEM = [
@@ -93,6 +93,26 @@ SHORT_AT = {
  "Or8HfRL61ZI": ["bsc-sem6/17"], "vOOAwAUe0sU": ["bsc-sem6/14"], "ppHlrRh4CyA": ["bsc-sem6/14"], "W0zWzbb6l84": ["bsc-sem6/15"], "4AJAQFb5BCU": ["bsc-sem6/16A"],
  "j_J3i06jKEw": ["bsc-sem6/18"], "kyZpxq7c01I": ["bsc-sem6/19"], "nFC2YIAcipQ": ["bsc-sem6/25"], "6QmPYREqYjs": ["bsc-sem6/26"], "JKkteNIJ6bE": ["bsc-sem6/26"],
  "GhZEHwXCCKU": ["bsc-sem6/27"], "elztwyfGBWc": ["bsc-sem6/27"], "Gz_bzv3_FlQ": ["bsc-sem6/28"],
+ # जो Shorts अभी YouTube पर नहीं हैं: videos/ के अंदर file का पता -> पाठ
+ "bsc-sem6/unit1/01 भारत सेमीकंडक्टर मिशन - Short.mp4": ["bsc-sem6/01"],
+ "bsc-sem6/unit1/06 लाउए के समीकरण - Short.mp4": ["bsc-sem6/06"],
+ "bsc-sem6/unit1/07 ब्रैग का नियम - व्युत्पत्ति और हल किया प्रश्न - Short.mp4": ["bsc-sem6/07"],
+ "bsc-sem6/unit1/08 ठोसों में आबंधन और संसंजक ऊर्जा - Short.mp4": ["bsc-sem6/08", "bsc-sem6/09"],
+ "bsc-sem6/unit1/10 एकविमीय एकपरमाण्विक जालक के कंपन - Short.mp4": ["bsc-sem6/10"],
+ "bsc-sem6/unit2/21 टनल डायोड - Short.mp4": ["bsc-sem6/21"],
+ "bsc-sem6/unit3/22 प्रकाश उत्सर्जक डायोड - Short.mp4": ["bsc-sem6/22"],
+ "bsc-sem6/unit3/23 फोटोडायोड - Short.mp4": ["bsc-sem6/23"],
+ "bsc-sem6/unit3/24 सौर सेल - Short.mp4": ["bsc-sem6/24"],
+ "bsc-sem6/unit3/28b ज़ेनर वोल्टेज रेगुलेटर भाग 2 - Short.mp4": ["bsc-sem6/28"],
+ "bsc-sem6/unit4/29 द्विध्रुवी संधि ट्रांजिस्टर - Short.mp4": ["bsc-sem6/29"],
+ "bsc-sem6/unit4/30 ट्रांजिस्टर के विन्यास और अभिलक्षण - Short.mp4": ["bsc-sem6/30", "bsc-sem6/31"],
+ "bsc-sem6/unit4/32 DC लोड रेखा और Q बिंदु - Short.mp4": ["bsc-sem6/32"],
+ "bsc-sem6/unit4/33 क्षेत्र प्रभाव ट्रांजिस्टर - Short.mp4": ["bsc-sem6/33"],
+ "bsc-sem6/unit4/34 h पैरामीटर और तुल्य परिपथ - Short.mp4": ["bsc-sem6/34"],
+ "bsc-sem6/unit4/36 प्रवर्धकों के वर्ग A, B, C और RC युग्मन - Short.mp4": ["bsc-sem6/36"],
+ "bsc-sem6/unit4/37-38 बार्कहाउज़ेन कसौटी और RC फेज़ शिफ्ट दोलित्र - Short.mp4": ["bsc-sem6/37", "bsc-sem6/38"],
+ "bsc-sem6/unit4/39 वीन ब्रिज दोलित्र - Short.mp4": ["bsc-sem6/39"],
+ "bsc-sem6/unit4/40 हार्टले दोलित्र - Short.mp4": ["bsc-sem6/40"],
 }
 
 # बिना पाठ-संख्या वाली पुरानी हिंदी PDF किस पाठ के साथ दिखे (Sem 6)
@@ -146,26 +166,27 @@ for sem, _, _, _ in SEM:
 
 vid = (ROOT / "study-material.html").read_text(encoding="utf-8")
 playlist, vsem = {}, None
-for m in re.finditer(r"<h2>B\.Sc\. Semester (\d)|<h3>Unit (\d):([^\n]*?playlist\?list=([\w-]+))?|<td>L-(\d\d[A-Z]?)( \(English\))?</td><td><a href=\"https://youtu\.be/([\w-]+)\"", vid):
+for m in re.finditer(r"<h2>([BM])\.Sc\. Semester (\d)|<h3>Unit (\d):([^\n]*?playlist\?list=([\w-]+))?|<td>L-(\d\d[A-Z]?)( \(English\))?</td><td><a href=\"(https://youtu\.be/[\w-]+|\./videos/[^\"]+)\"", vid):
     if m.group(1):
-        vsem = "bsc-sem" + m.group(1)
-    elif m.group(2):
-        if m.group(4):
-            playlist[vsem, int(m.group(2))] = m.group(4)
+        vsem = {"B": "bsc", "M": "msc"}[m.group(1)] + "-sem" + m.group(2)
+    elif m.group(3):
+        if m.group(5):
+            playlist[vsem, int(m.group(3))] = m.group(5)
     elif vsem:
-        code = m.group(5)
-        rows[vsem, unit_of[vsem, code]][code]["video"].append((f"https://youtu.be/{m.group(7)}", "English" if m.group(6) else "वीडियो"))
+        code = m.group(6)
+        rows[vsem, unit_of[vsem, code]][code]["video"].append((m.group(8), "English" if m.group(7) else "वीडियो"))
         stats["video"] += 1
 
 s = (ROOT / "shorts.html").read_text(encoding="utf-8")
 sem = u = None
-for m in re.finditer(r"<h2>B\.Sc\. Semester (\d)|<h3>(?:Unit (\d)|अतिरिक्त)|/shorts/([\w-]{11})\"[^>]*>(.*?)</a>", s):
+for m in re.finditer(r"<h2>B\.Sc\. Semester (\d)|<h3>(?:Unit (\d)|अतिरिक्त)|<a href=\"(https://www\.youtube\.com/shorts/[\w-]{11}|\./videos/[^\"]+)\"[^>]*>(.*?)</a>", s):
     if m.group(1):
         sem = "bsc-sem" + m.group(1)
     elif not m.group(3):
         u = int(m.group(2)) if m.group(2) else u
     else:
-        sid, title = m.group(3), html.unescape(m.group(4))
+        url, title = m.group(3), html.unescape(m.group(4))
+        sid = unquote(url[len("./videos/"):]) if url.startswith("./") else url[-11:]
         stats["short"] += 1
         hi, en = split_name(title)
         for at in SHORT_AT.get(sid, [sem + "/~99"]):
@@ -174,7 +195,7 @@ for m in re.finditer(r"<h2>B\.Sc\. Semester (\d)|<h3>(?:Unit (\d)|अतिर�
                 r = row(s2, u, f"{code[1:] or '99'}~{stats['short']:03d}", hi, en)
             else:
                 r = rows[s2, unit_of[s2, code]][code]
-            r["short"].append((f"https://www.youtube.com/shorts/{sid}", hi))
+            r["short"].append((url, hi))
 
 # ---- HTML ----
 def chips(kind, items):

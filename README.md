@@ -27,6 +27,10 @@
 
 इसके बाद `python tools/make_index.py` चलाने से मुख्य पेज की सूची भी बन जाती है। वह वीडियो `study-material.html` से और Shorts `shorts.html` से लेता है।
 
+## वीडियो कहाँ हैं
+
+अधिकांश वीडियो YouTube पर हैं। जो अभी YouTube पर नहीं हैं, वे [`videos`](videos) में हैं, नोट्स की तरह semester और Unit के फ़ोल्डरों में। ऐसा वीडियो YouTube पर चढ़ने के बाद `study-material.html` या `shorts.html` में उसका link बदलें और यहाँ से file हटा दें। GitHub पर एक file 100 MB से छोटी होनी चाहिए।
+
 **एक ही command:** `python tools/update_site.py` चलाएँ। यह `notes.html`, मुख्य पेज और sitemap, तीनों को क्रम से बनाता है। Sitemap में हर semester की अलग सूची `sitemaps/` में है, और `sitemap.xml` उन सबको जोड़ता है।
 
 `google214492023bd4c563.html` Google Search Console की पुष्टि वाली file है। इसे न हटाएँ।
