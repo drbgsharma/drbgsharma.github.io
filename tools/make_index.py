@@ -94,7 +94,7 @@ SHORT_AT = {
  "j_J3i06jKEw": ["bsc-sem6/18"], "kyZpxq7c01I": ["bsc-sem6/19"], "nFC2YIAcipQ": ["bsc-sem6/25"], "6QmPYREqYjs": ["bsc-sem6/26"], "JKkteNIJ6bE": ["bsc-sem6/26"],
  "GhZEHwXCCKU": ["bsc-sem6/27"], "elztwyfGBWc": ["bsc-sem6/27"], "Gz_bzv3_FlQ": ["bsc-sem6/28"],
  # जो Shorts अभी YouTube पर नहीं हैं: videos/ के अंदर file का पता -> पाठ
- "bsc-sem6/unit1/01 भारत सेमीकंडक्टर मिशन - Short.mp4": ["bsc-sem6/01"],
+ "3XE7QeySq50": ["bsc-sem6/01"],
  "cUWf3AfFX-o": ["bsc-sem6/06"],
  "R8ky7n4hyAg": ["bsc-sem6/07"],
  "bsc-sem6/unit1/08 ठोसों में आबंधन और संसंजक ऊर्जा - Short.mp4": ["bsc-sem6/08", "bsc-sem6/09"],
