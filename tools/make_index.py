@@ -79,7 +79,7 @@ SHORT_AT = {
  "cWtzHG00kiE": ["bsc-sem1/~", "bsc-sem4/03"], "deg0iLvTPtE": ["bsc-sem1/~", "bsc-sem4/04"],
  "5Au8wqYgz4Y": ["bsc-sem2/01"], "v7jxealu8Fk": ["bsc-sem2/~01", "bsc-sem1/06"], "uaDyTNJjEdE": ["bsc-sem2/02"], "san-_JxijPA": ["bsc-sem2/02"],
  "_1eJBQHOXjg": ["bsc-sem2/03"], "0hElDrEZux8": ["bsc-sem2/03"], "MzDvwQmijh0": ["bsc-sem2/03"], "X_W4p6VO6jE": ["bsc-sem2/04"], "k-b3TUp0UdA": ["bsc-sem2/05"],
- "87J4hMoSmvg": ["bsc-sem2/05A"], "CBpojF5iuFw": ["bsc-sem2/06B"], "rdiU31hMx-o": ["bsc-sem2/06"], "F_KYN_Wei30": ["bsc-sem2/07"], "M4BqhfbrWBg": ["bsc-sem2/08"], "622HL7yB7GQ": ["bsc-sem2/09"], "ig4NuUUbUBc": ["bsc-sem2/10"], "k-GeEMIzri4": ["bsc-sem2/19"],
+ "87J4hMoSmvg": ["bsc-sem2/05A"], "CBpojF5iuFw": ["bsc-sem2/06B"], "rdiU31hMx-o": ["bsc-sem2/06"], "F_KYN_Wei30": ["bsc-sem2/07"], "M4BqhfbrWBg": ["bsc-sem2/08"], "622HL7yB7GQ": ["bsc-sem2/09"], "ig4NuUUbUBc": ["bsc-sem2/10"], "Dea52F4yeMg": ["bsc-sem2/10"], "-oEN67dKjl8": ["bsc-sem2/10A"], "k-GeEMIzri4": ["bsc-sem2/19"],
  "i552QLWU-Bk": ["bsc-sem2/24"], "M_VHC2ktirU": ["bsc-sem2/24"], "MvH8AkRvgJs": ["bsc-sem2/25"], "5nzO_VEAM74": ["bsc-sem2/26"], "LqtvHEm8OsA": ["bsc-sem2/28"],
  "0DN3DNa9TIE": ["bsc-sem4/00A"], "otsUGEZTn6M": ["bsc-sem4/00B"], "o6iEpQU8vyU": ["bsc-sem4/00B"], "K5i7mnLlQxA": ["bsc-sem4/06"], "dGsge9N107U": ["bsc-sem4/05"], "wFYVGTcnfBw": ["bsc-sem4/07"],
  "JXaWCyWhWAs": ["bsc-sem4/~08A"], "gFES8TVefH4": ["bsc-sem4/~08C"], "aX2nmDWHc90": ["bsc-sem4/~08C"], "I0mNMWPkfS8": ["bsc-sem4/~08C"], "szCtuov3ALk": ["bsc-sem4/~08C"],
