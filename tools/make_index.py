@@ -92,7 +92,7 @@ SHORT_AT = {
  "GS3rrHFHddg": ["bsc-sem6/~11"], "eGYFdKM58V4": ["bsc-sem6/~11"], "TLraTGJCjJM": ["bsc-sem6/~11"], "AdwICzX9NXg": ["bsc-sem6/16"], "bWZOdaGOD0I": ["bsc-sem6/12"],
  "Or8HfRL61ZI": ["bsc-sem6/17"], "vOOAwAUe0sU": ["bsc-sem6/14"], "ppHlrRh4CyA": ["bsc-sem6/14"], "W0zWzbb6l84": ["bsc-sem6/15"], "4AJAQFb5BCU": ["bsc-sem6/16A"],
  "j_J3i06jKEw": ["bsc-sem6/18"], "kyZpxq7c01I": ["bsc-sem6/19"], "nFC2YIAcipQ": ["bsc-sem6/25"], "6QmPYREqYjs": ["bsc-sem6/26"], "JKkteNIJ6bE": ["bsc-sem6/26"],
- "GhZEHwXCCKU": ["bsc-sem6/27"], "elztwyfGBWc": ["bsc-sem6/27"], "Gz_bzv3_FlQ": ["bsc-sem6/28"],
+ "GhZEHwXCCKU": ["bsc-sem6/27"], "elztwyfGBWc": ["bsc-sem6/27"],
  # जो Shorts अभी YouTube पर नहीं हैं: videos/ के अंदर file का पता -> पाठ
  "3XE7QeySq50": ["bsc-sem6/01"],
  "e4DGtW6wypw": ["bsc-sem6/11"],
@@ -101,7 +101,7 @@ SHORT_AT = {
  "wmH7gW_w1D4": ["bsc-sem6/02"],
  "cUWf3AfFX-o": ["bsc-sem6/06"],
  "R8ky7n4hyAg": ["bsc-sem6/07"],
- "bsc-sem6/unit2/21 टनल डायोड - Short.mp4": ["bsc-sem6/21"],
+ "y8yvkPnL8dU": ["bsc-sem6/21"], "bsc-sem6/unit2/21 टनल डायोड - Short.mp4": ["bsc-sem6/21"],
  "bsc-sem6/unit3/22 प्रकाश उत्सर्जक डायोड - Short.mp4": ["bsc-sem6/22"],
  "bsc-sem6/unit3/23 फोटोडायोड - Short.mp4": ["bsc-sem6/23"],
  "bsc-sem6/unit3/24 सौर सेल - Short.mp4": ["bsc-sem6/24"],
