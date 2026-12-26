@@ -91,7 +91,7 @@ SHORT_AT = {
  "F4C9I2slrqQ": ["bsc-sem6/07"], "SGCQRW4LWT0": ["bsc-sem6/~10"], "Pe01xePu3SY": ["bsc-sem6/11"],
  "GS3rrHFHddg": ["bsc-sem6/~11"], "eGYFdKM58V4": ["bsc-sem6/~11"], "TLraTGJCjJM": ["bsc-sem6/~11"], "AdwICzX9NXg": ["bsc-sem6/16"], "bWZOdaGOD0I": ["bsc-sem6/12"],
  "Or8HfRL61ZI": ["bsc-sem6/17"], "vOOAwAUe0sU": ["bsc-sem6/14"], "ppHlrRh4CyA": ["bsc-sem6/14"], "W0zWzbb6l84": ["bsc-sem6/15"], "4AJAQFb5BCU": ["bsc-sem6/16A"],
- "j_J3i06jKEw": ["bsc-sem6/18"], "kyZpxq7c01I": ["bsc-sem6/19"], "nFC2YIAcipQ": ["bsc-sem6/25"], "6QmPYREqYjs": ["bsc-sem6/26"], "JKkteNIJ6bE": ["bsc-sem6/26"],
+ "j_J3i06jKEw": ["bsc-sem6/18"], "kyZpxq7c01I": ["bsc-sem6/19"], "P7i9eu3-PFQ": ["bsc-sem6/20"], "nFC2YIAcipQ": ["bsc-sem6/25"], "6QmPYREqYjs": ["bsc-sem6/26"], "JKkteNIJ6bE": ["bsc-sem6/26"],
  "GhZEHwXCCKU": ["bsc-sem6/27"], "elztwyfGBWc": ["bsc-sem6/27"],
  # जो Shorts अभी YouTube पर नहीं हैं: videos/ के अंदर file का पता -> पाठ
  "3XE7QeySq50": ["bsc-sem6/01"],
