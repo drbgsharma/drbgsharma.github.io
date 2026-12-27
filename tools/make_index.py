@@ -112,10 +112,8 @@ SHORT_AT = {
  "_dZTLevMzcw": ["bsc-sem6/33"], "FExRdmHnnlI": ["bsc-sem6/33"],
  "v6EtpmVhB1k": ["bsc-sem6/34"], "T7SpbYvoKSc": ["bsc-sem6/34"],
  "gEbM16Kp19k": ["bsc-sem6/35"], "pYyS-_tSGnw": ["bsc-sem6/35"],
- "bsc-sem6/unit4/36 प्रवर्धकों के वर्ग A, B, C और RC युग्मन - Short.mp4": ["bsc-sem6/36"],
- "bsc-sem6/unit4/37-38 बार्कहाउज़ेन कसौटी और RC फेज़ शिफ्ट दोलित्र - Short.mp4": ["bsc-sem6/37", "bsc-sem6/38"],
- "bsc-sem6/unit4/39 वीन ब्रिज दोलित्र - Short.mp4": ["bsc-sem6/39"],
- "bsc-sem6/unit4/40 हार्टले दोलित्र - Short.mp4": ["bsc-sem6/40"],
+ "wDJaEYh5mUU": ["bsc-sem6/36"], "0u_LVcc2i-k": ["bsc-sem6/37"], "fDS-Q_8BRgw": ["bsc-sem6/38"],
+ "2HXBZTghXHQ": ["bsc-sem6/39"], "qUchBhge29I": ["bsc-sem6/40"],
 }
 
 # बिना पाठ-संख्या वाली पुरानी हिंदी PDF किस पाठ के साथ दिखे (Sem 6)
