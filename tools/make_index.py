@@ -55,7 +55,7 @@ NAMES = {
   "08C": ("परावर्तन पर कला परिवर्तन व स्टोक्स", "Phase Change on Reflection, Stokes' Treatment"), "13A": ("एकल झिरी फ्रॉनहोफर विवर्तन", "Single Slit Fraunhofer Diffraction"),
   "15A": ("ग्रेटिंग की विभेदन क्षमता", "Resolving Power of a Grating"), "17A": ("द्वि-अपवर्तन, निकॉल प्रिज्म व पोलरॉइड", "Double Refraction, Nicol Prism and Polaroid")},
  "bsc-sem6": {"01": ("भारत सेमीकंडक्टर मिशन", "India Semiconductor Mission"), "02": ("अक्रिस्टलीय और क्रिस्टलीय ठोस", "Amorphous and Crystalline Solids"),
-  "03": ("सममिति के तत्व", "Elements of Symmetry"), "04": ("सात क्रिस्टल तंत्र और घनीय जालक", "Seven Crystal Systems and Cubic Lattices"),
+  "03": ("सममिति के तत्व", "Elements of Symmetry"), "04": ("सात क्रिस्टल समुदाय और घनीय लैटिस", "Seven Crystal Systems and Cubic Lattices"),
   "05": ("क्रिस्टल तल और मिलर सूचकांक", "Crystal Planes and Miller Indices"), "06": ("X-किरण विवर्तन और लाउए समीकरण", "X-ray Diffraction and Laue Equations"),
   "07": ("ब्रैग का नियम", "Bragg's Law"), "08": ("ठोसों में आबंधन और वर्गीकरण", "Bonding in Solids and Classification"),
   "09": ("संसंजक ऊर्जा और मैडेलुंग नियतांक", "Cohesive Energy and Madelung Constant"), "10": ("एकविमीय एकपरमाण्विक जालक के कंपन", "Vibrations of a One-Dimensional Monatomic Lattice"),
