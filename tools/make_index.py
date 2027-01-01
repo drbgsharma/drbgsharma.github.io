@@ -58,7 +58,7 @@ NAMES = {
   "03": ("सममिति के तत्व", "Elements of Symmetry"), "04": ("सात क्रिस्टल समुदाय और घनीय लैटिस", "Seven Crystal Systems and Cubic Lattices"),
   "05": ("क्रिस्टल तल और मिलर सूचकांक", "Crystal Planes and Miller Indices"), "06": ("X-किरण विवर्तन और लाउए समीकरण", "X-ray Diffraction and Laue Equations"),
   "07": ("ब्रैग का नियम", "Bragg's Law"), "08": ("ठोसों में आबंधन और वर्गीकरण", "Bonding in Solids and Classification"),
-  "09": ("संसंजक ऊर्जा और मैडेलुंग नियतांक", "Cohesive Energy and Madelung Constant"), "10": ("एकविमीय एकपरमाण्विक जालक के कंपन", "Vibrations of a One-Dimensional Monatomic Lattice"),
+  "09": ("संसंजक ऊर्जा और मैडेलुंग स्थिरांक", "Cohesive Energy and Madelung Constant"), "10": ("एकविमीय एकपरमाण्विक जालक के कंपन", "Vibrations of a One-Dimensional Monatomic Lattice"),
   "11": ("ब्रिलुआँ क्षेत्र", "Brillouin Zones"), "12": ("नैज और बाह्य अर्धचालक", "Intrinsic and Extrinsic Semiconductors"), "13": ("फर्मी स्तर", "The Fermi Level"),
   "14": ("वाहकों का जनन, पुनर्संयोजन और गतिशीलता", "Generation, Recombination and Mobility of Carriers"), "15": ("अपवाह और विसरण धाराएँ", "Drift and Diffusion Currents"),
   "16": ("नैज वाहक सांद्रता", "Intrinsic Carrier Concentration"), "16A": ("हॉल प्रभाव", "Hall Effect"), "17": ("ताप और मादन के साथ फर्मी स्तर", "Variation of Fermi Level with Temperature and Doping"),
