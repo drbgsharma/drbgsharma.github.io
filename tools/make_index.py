@@ -133,12 +133,12 @@ def split_name(t):
 
 
 # ---- सामग्री इकट्ठा करना: rows[(sem, unit)][क्रम] ----
-rows, stats = {}, {"video": 0, "short": 0, "note": 0, "bank": 0}
+rows, stats = {}, {"video": 0, "short": 0, "note": 0, "bank": 0, "eng": 0}
 def row(sem, u, key, hi=None, en=None, code=""):
     r = rows.setdefault((sem, u), {})
     if key not in r:
         n = NAMES.get(sem, {}).get(code)
-        r[key] = {"code": code, "hi": n[0] if n else hi, "en": n[1] if n else en or "", "video": [], "short": [], "note": [], "bank": []}
+        r[key] = {"code": code, "hi": n[0] if n else hi, "en": n[1] if n else en or "", "video": [], "short": [], "note": [], "bank": [], "eng": []}
     return r[key]
 
 
@@ -148,14 +148,16 @@ for sem, _, _, _ in SEM:
     for f in sorted((ROOT / "notes" / sem).glob("unit*/*.pdf")):
         u, rel = int(f.parent.name[4:]), "./" + quote(f.relative_to(ROOT).as_posix())
         npdf += 1
-        m = re.match(r"^(?:(\d\d[A-Z]?) )?(.*?)(?: \((नोट्स|नोट्स व प्रश्न बैंक)\)| - (प्रश्न बैंक) \([^()]*\))$", f.stem)
+        m = re.match(r"^(?:(\d\d[A-Z]?) )?(.*?)(?: \((नोट्स|नोट्स व प्रश्न बैंक|Notes in English)\)| - (प्रश्न बैंक|Question Bank) \([^()]*\))$", f.stem)
         if not m:
             raise SystemExit("नाम समझ नहीं आया: " + f.name)
         code, topic, kind = m.group(1), m.group(2), m.group(3) or m.group(4)
         if code:
             unit_of[sem, code] = u
             r = row(sem, u, code, *split_name(topic), code=code)
-            if kind == "नोट्स व प्रश्न बैंक":
+            if kind in ("Notes in English", "Question Bank"):      # English का अलग कॉलम: पहले Notes, फिर Question Bank
+                r["eng"].append((rel, "Notes" if kind[0] == "N" else kind)); r["eng"].sort(key=lambda x: x[1]); stats["eng"] += 1
+            elif kind == "नोट्स व प्रश्न बैंक":
                 r["note"].append((rel, "नोट्स + प्रश्न बैंक")); stats["note"] += 1; stats["bank"] += 1
             else:
                 k = "note" if kind == "नोट्स" else "bank"
@@ -218,10 +220,11 @@ for sem, h, sub, units in SEM:
         pl = playlist.get((sem, un))
         out.append(f'        <section class="unit" id="{sem}-u{un}">')
         out.append(f'          <h4><span>Unit {un}: {E_(name)}</span>' + (f'<a href="https://www.youtube.com/playlist?list={pl}" target="_blank" rel="noopener">YouTube playlist</a>' if pl else "") + '</h4>')
+        out.append('          <div class="cols" aria-hidden="true"><span></span><span>पाठ</span><span>वीडियो</span><span>Shorts</span><span>नोट्स</span><span>प्रश्न बैंक</span><span>English</span></div>')
         out.append('          <ul class="lessons">')
         for key in sorted(rs, key=lambda k: k.lstrip("~")):
             r = rs[key]
-            c = "".join(chips(k, r[k]) for k in ("video", "short", "note", "bank"))
+            c = "".join(chips(k, r[k]) for k in ("video", "short", "note", "bank", "eng"))
             en = f'<span class="en" lang="en">{E_(r["en"])}</span>' if r["en"] else ""
             out.append(f'            <li><span class="no">{r["code"]}</span><span class="topic">{E_(r["hi"])}{en}</span>{c}</li>')
         out += ['          </ul>', '        </section>']
@@ -237,6 +240,7 @@ block = f'''<!-- STUDY:START (tools/make_index.py यह भाग बनात�
         <li class="short"><strong>{stats["short"]}</strong> Shorts</li>
         <li class="note"><strong>{stats["note"]}</strong> नोट्स (PDF)</li>
         <li class="bank"><strong>{stats["bank"]}</strong> प्रश्न बैंक (PDF)</li>
+        <li class="en-pdf"><strong>{stats["eng"]}</strong> English PDF</li>
       </ul>
       <div class="study-tools">
         <div class="tabs" role="tablist" aria-label="Semester">{"".join(tabs)}</div>

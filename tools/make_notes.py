@@ -1,5 +1,6 @@
 """notes/ फ़ोल्डर की PDF देखकर notes.html बनाता है।  चलाना: python tools/make_notes.py
 फ़ाइल का नाम:  "04 विषय (नोट्स).pdf"  या  "04 विषय (नोट्स व प्रश्न बैंक).pdf"  या  "04 विषय - प्रश्न बैंक (कोड).pdf"
+English:       "04 विषय (Notes in English).pdf"  और  "04 विषय - Question Bank (कोड).pdf"  -> अलग "English" कॉलम में
 """
 import re, html, collections
 from pathlib import Path
@@ -20,6 +21,7 @@ SEM = [
  ("msc-sem4", "M.Sc. Semester 4 (PHY-403)", {1: "Unit 1: अतिचालकता (Superconductivity)"}),
 ]
 NOTE, BANK, BOTH = "नोट्स", "प्रश्न बैंक", "नोट्स व प्रश्न बैंक"
+NOTE_EN, BANK_EN = "Notes", "Question Bank"
 
 
 def parse(stem):
@@ -27,6 +29,12 @@ def parse(stem):
     m = re.match(r"^(.*) \((नोट्स|नोट्स व प्रश्न बैंक)\)$", stem)
     if m:
         return m.group(1), m.group(2)
+    m = re.match(r"^(.*) \(Notes in English\)$", stem)
+    if m:
+        return m.group(1), NOTE_EN
+    m = re.match(r"^(.*) - Question Bank \([^()]*\)$", stem)
+    if m:
+        return m.group(1), BANK_EN
     m = re.match(r"^(.*) - प्रश्न बैंक \([^()]*\)$", stem)
     if not m:
         raise SystemExit("नाम समझ नहीं आया: " + stem)
@@ -50,7 +58,7 @@ for sem, h2, units in SEM:
             rows[topic][kind] = f.relative_to(ROOT).as_posix()
         total += len(files)
         body.append(f'      <h3 id="{sem}-u{un}">{h3} <span class="cnt">({len(files)} PDF)</span></h3>')
-        body.append('      <table class="notes"><thead><tr><th>विषय</th><th>नोट्स</th><th>प्रश्न बैंक</th></tr></thead><tbody>')
+        body.append('      <table class="notes"><thead><tr><th>विषय</th><th>नोट्स</th><th>प्रश्न बैंक</th><th>English</th></tr></thead><tbody>')
         for topic in sorted(rows, key=lambda t: (not t[0].isdigit(), t)):
             r = rows[topic]
             if BOTH in r and BANK in r:      # नया अलग प्रश्न बैंक बन गया है; नोट्स वाली पुरानी फ़ाइल वही है
@@ -59,6 +67,8 @@ for sem, h2, units in SEM:
                 cells = f'<td colspan="2">{link(r[BOTH], BOTH)}</td>'
             else:
                 cells = "".join(f'<td>{link(r[k], k) if k in r else "—"}</td>' for k in (NOTE, BANK))
+            en = "<br>".join(link(r[k], k) for k in (NOTE_EN, BANK_EN) if k in r) or "—"
+            cells += f'<td lang="en">{en}</td>'
             body.append(f'        <tr><td>{html.escape(topic)}</td>{cells}</tr>')
         body.append('      </tbody></table>')
     body.append('    </section>')
@@ -78,7 +88,7 @@ page = f'''<!DOCTYPE html>
     table.notes {{ width: 100%; border-collapse: collapse; margin: 0 0 14px; }}
     table.notes th {{ padding: 6px 8px; text-align: left; background: var(--accent-soft); font-size: 0.95rem; }}
     table.notes td {{ padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }}
-    table.notes td:first-child {{ width: 62%; }}
+    table.notes td:first-child {{ width: 52%; }}
     .cnt {{ color: var(--muted); font-weight: 400; font-size: 0.9rem; }}
   </style>
 </head>
