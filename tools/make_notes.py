@@ -22,6 +22,7 @@ SEM = [
 ]
 NOTE, BANK, BOTH = "नोट्स", "प्रश्न बैंक", "नोट्स व प्रश्न बैंक"
 NOTE_EN, BANK_EN = "Notes", "Question Bank"
+ORDER = {"U1-05": "00C"}      # make_index.py वाली ही सूची: syllabus वाला नाम किस क्रम पर दिखे
 
 
 def parse(stem):
@@ -59,7 +60,7 @@ for sem, h2, units in SEM:
         total += len(files)
         body.append(f'      <h3 id="{sem}-u{un}">{h3} <span class="cnt">({len(files)} PDF)</span></h3>')
         body.append('      <table class="notes"><thead><tr><th>विषय</th><th>नोट्स</th><th>प्रश्न बैंक</th><th>English</th></tr></thead><tbody>')
-        for topic in sorted(rows, key=lambda t: (not t[0].isdigit(), t)):
+        for topic in sorted(rows, key=lambda t: (lambda k: (not k[0].isdigit(), k))(ORDER.get(t.split(" ")[0], t))):
             r = rows[topic]
             if BOTH in r and BANK in r:      # नया अलग प्रश्न बैंक बन गया है; नोट्स वाली पुरानी फ़ाइल वही है
                 cells = f'<td>{link(r[BOTH], NOTE)}</td><td>{link(r[BANK], BANK)}</td>'

@@ -48,7 +48,7 @@ NAMES = {
   "27": ("चुंबकीय क्षेत्र में संचित ऊर्जा", "Energy Stored in a Magnetic Field"), "28": ("विस्थापन धारा", "Displacement Current"),
   "29": ("मैक्सवेल के समीकरण", "Maxwell's Equations"), "30": ("मुक्त आकाश में तरंग समीकरण", "Wave Equation in Free Space")},
  "bsc-sem4": {"00A": ("प्रो. सी.वी. रमन का योगदान", "Contributions of Prof. C. V. Raman"), "00B": ("माध्यम में तरंग वेग और ऊर्जा", "Wave Velocity and Energy in a Medium"),
-  "00C": ("समूह वेग और कला वेग", "Group and Phase Velocity"), "00D": ("ध्वनि प्रतिबाधा, विवर्तन व SONAR", "Acoustic Impedance, Diffraction and SONAR"),
+  "U1-05": ("समूह वेग और कला वेग", "Group Velocity and Phase Velocity"), "00D": ("ध्वनि प्रतिबाधा, विवर्तन व SONAR", "Acoustic Impedance, Diffraction and SONAR"),
   "01": ("सरल आवर्त गति", "Simple Harmonic Motion"), "02": ("अवमंदित दोलन", "Damped Oscillations"), "03": ("प्रणोदित दोलन", "Forced Oscillations"),
   "04": ("अनुनाद", "Resonance"), "05": ("लिसाजू की आकृतियाँ", "Lissajous Figures"), "06": ("अप्रगामी तरंगें", "Standing Waves"), "07": ("डॉप्लर प्रभाव", "Doppler Effect"),
   "08A": ("अध्यारोपण, तरंगाग्र व आयाम विभाजन", "Superposition, Division of Wavefront and Amplitude"), "08B": ("फ्रेनेल का द्विप्रिज्म", "Fresnel's Biprism"),
@@ -74,6 +74,8 @@ NAMES = {
 }
 
 # Short किस पाठ में दिखे: id -> ["semester/पाठ", ...];  "~" से शुरू = अपनी अलग पंक्ति, "~" के बाद वाले पाठ के ठीक बाद
+# "U1-05" जैसे syllabus वाले नाम: सूची में किस पुराने क्रम की जगह दिखें
+ORDER = {"U1-05": "00C"}
 SHORT_AT = {
  "MBzaFMOVqVQ": ["bsc-sem1/~", "bsc-sem4/01"], "JZatHmdd24w": ["bsc-sem1/~", "bsc-sem4/02"],
  "cWtzHG00kiE": ["bsc-sem1/~", "bsc-sem4/03"], "deg0iLvTPtE": ["bsc-sem1/~", "bsc-sem4/04"],
@@ -148,7 +150,7 @@ for sem, _, _, _ in SEM:
     for f in sorted((ROOT / "notes" / sem).glob("unit*/*.pdf")):
         u, rel = int(f.parent.name[4:]), "./" + quote(f.relative_to(ROOT).as_posix())
         npdf += 1
-        m = re.match(r"^(?:(\d\d[A-Z]?) )?(.*?)(?: \((नोट्स|नोट्स व प्रश्न बैंक|Notes in English)\)| - (प्रश्न बैंक|Question Bank) \([^()]*\))$", f.stem)
+        m = re.match(r"^(?:(\d\d[A-Z]?|U\d-\d\d[A-Z]?) )?(.*?)(?: \((नोट्स|नोट्स व प्रश्न बैंक|Notes in English)\)| - (प्रश्न बैंक|Question Bank) \([^()]*\))$", f.stem)
         if not m:
             raise SystemExit("नाम समझ नहीं आया: " + f.name)
         code, topic, kind = m.group(1), m.group(2), m.group(3) or m.group(4)
@@ -222,7 +224,7 @@ for sem, h, sub, units in SEM:
         out.append(f'          <h4><span>Unit {un}: {E_(name)}</span>' + (f'<a href="https://www.youtube.com/playlist?list={pl}" target="_blank" rel="noopener">YouTube playlist</a>' if pl else "") + '</h4>')
         out.append('          <div class="cols" aria-hidden="true"><span></span><span>पाठ</span><span>वीडियो</span><span>Shorts</span><span>नोट्स</span><span>प्रश्न बैंक</span><span>English</span></div>')
         out.append('          <ul class="lessons">')
-        for key in sorted(rs, key=lambda k: k.lstrip("~")):
+        for key in sorted(rs, key=lambda k: ORDER.get(k, k).lstrip("~")):
             r = rs[key]
             c = "".join(chips(k, r[k]) for k in ("video", "short", "note", "bank", "eng"))
             en = f'<span class="en" lang="en">{E_(r["en"])}</span>' if r["en"] else ""
